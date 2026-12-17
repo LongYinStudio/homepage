@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        const s = localStorage.getItem('color-scheme');
+        if (s === 'light' || s === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = s;
+        }
+      } catch {}
+    </script>
+    <title>龙吟工作室 · LongYinStudio</title>
+    <meta name="keywords" content="longyinstudio,龙吟工作室,全栈开发,Neovim,Tauri,Vue3,开源项目" />
+    <meta name="description" content="龙吟工作室（LongYinStudio）官方主页 — 全栈开发者个人工作室，展示开源项目、技术栈、个人博客与经典实验作品。" />
+    <meta name="baidu-site-verification" content="b9lOcChmbf" />
+    <link rel="icon" type="image/webp" href="/images/head.webp" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
