@@ -29,6 +29,8 @@ export interface LegacyPortalItem {
   note?: string
 }
 
+const baseUrl = import.meta.env.BASE_URL
+
 export const STUDIO_PROFILE = {
   brandZh: '龙吟工作室',
   brandEn: 'LongYinStudio',
@@ -37,9 +39,9 @@ export const STUDIO_PROFILE = {
   headline: '打造极速、趁手的工具与全栈体验',
   summary:
     '一名持续学习的全栈开发者。热衷于 Tauri + Vue 跨平台桌面应用、Neovim 插件生态、Arch Linux / Hyprland 桌面工作流以及各类有趣且实用的开源软件。',
-  avatar: '/images/head.webp',
-  heroBg: '/images/bg.webp',
-  beianIcon: '/images/beian.webp',
+  avatar: `${baseUrl}images/head.webp`,
+  heroBg: `${baseUrl}images/bg.webp`,
+  beianIcon: `${baseUrl}images/beian.webp`,
   githubUrl: 'https://github.com/LongYinStudio',
   blogUrl: 'https://blog.longyinstudio.cn/',
   websiteUrl: 'https://www.longyinstudio.cn/',
