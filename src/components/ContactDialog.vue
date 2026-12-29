@@ -72,18 +72,9 @@ defineExpose({ open, close })
   >
     <div class="dialog-shell">
       <header class="dialog-header">
-        <div class="dialog-brand">
-          <img
-            :src="STUDIO_PROFILE.avatar"
-            alt=""
-            class="dialog-avatar"
-            width="42"
-            height="42"
-          />
-          <div>
-            <h1 id="contact-dialog-title" class="dialog-title">联系龙吟工作室</h1>
-            <p class="dialog-sub">{{ STUDIO_PROFILE.motto }}</p>
-          </div>
+        <div>
+          <h2 id="contact-dialog-title" class="dialog-title">联系方式</h2>
+          <p class="dialog-sub">{{ STUDIO_PROFILE.developer }} · {{ STUDIO_PROFILE.brandEn }}</p>
         </div>
 
         <button
@@ -93,7 +84,7 @@ defineExpose({ open, close })
           aria-label="关闭联系弹窗"
           @click="close"
         >
-          <X :size="18" aria-hidden="true" />
+          <X :size="16" aria-hidden="true" />
         </button>
       </header>
 
@@ -101,7 +92,7 @@ defineExpose({ open, close })
         <div class="contact-row">
           <div>
             <span class="contact-label">QQ</span>
-            <strong class="contact-value">{{ STUDIO_PROFILE.qq }}</strong>
+            <code class="contact-value">{{ STUDIO_PROFILE.qq }}</code>
           </div>
           <div class="contact-actions">
             <button
@@ -109,8 +100,8 @@ defineExpose({ open, close })
               class="mini-btn"
               @click="copyText('qq', STUDIO_PROFILE.qq)"
             >
-              <Check v-if="copiedField === 'qq'" :size="14" aria-hidden="true" />
-              <Copy v-else :size="14" aria-hidden="true" />
+              <Check v-if="copiedField === 'qq'" :size="13" aria-hidden="true" />
+              <Copy v-else :size="13" aria-hidden="true" />
               <span>{{ copiedField === 'qq' ? '已复制' : '复制' }}</span>
             </button>
             <a
@@ -120,15 +111,15 @@ defineExpose({ open, close })
               class="mini-btn mini-btn-accent"
             >
               <span>发起会话</span>
-              <ExternalLink :size="13" aria-hidden="true" />
+              <ExternalLink :size="12" aria-hidden="true" />
             </a>
           </div>
         </div>
 
         <div class="contact-row">
           <div>
-            <span class="contact-label">微信 WeChat</span>
-            <strong class="contact-value">{{ STUDIO_PROFILE.wechat }}</strong>
+            <span class="contact-label">微信</span>
+            <code class="contact-value">{{ STUDIO_PROFILE.wechat }}</code>
           </div>
           <div class="contact-actions">
             <button
@@ -136,8 +127,8 @@ defineExpose({ open, close })
               class="mini-btn"
               @click="copyText('wechat', STUDIO_PROFILE.wechat)"
             >
-              <Check v-if="copiedField === 'wechat'" :size="14" aria-hidden="true" />
-              <Copy v-else :size="14" aria-hidden="true" />
+              <Check v-if="copiedField === 'wechat'" :size="13" aria-hidden="true" />
+              <Copy v-else :size="13" aria-hidden="true" />
               <span>{{ copiedField === 'wechat' ? '已复制' : '复制' }}</span>
             </button>
           </div>
@@ -151,7 +142,7 @@ defineExpose({ open, close })
             class="social-link"
           >
             <span>GitHub (@LongYinStudio)</span>
-            <ExternalLink :size="14" aria-hidden="true" />
+            <ExternalLink :size="13" aria-hidden="true" />
           </a>
           <a
             :href="STUDIO_PROFILE.blogUrl"
@@ -159,8 +150,8 @@ defineExpose({ open, close })
             rel="noopener noreferrer"
             class="social-link"
           >
-            <span>个人博客 (blog.longyinstudio.cn)</span>
-            <ExternalLink :size="14" aria-hidden="true" />
+            <span>博客 (blog.longyinstudio.cn)</span>
+            <ExternalLink :size="13" aria-hidden="true" />
           </a>
           <a
             :href="STUDIO_PROFILE.bilibiliUrl"
@@ -168,8 +159,8 @@ defineExpose({ open, close })
             rel="noopener noreferrer"
             class="social-link"
           >
-            <span>Bilibili 主页</span>
-            <ExternalLink :size="14" aria-hidden="true" />
+            <span>Bilibili</span>
+            <ExternalLink :size="13" aria-hidden="true" />
           </a>
         </div>
       </div>
@@ -187,32 +178,19 @@ defineExpose({ open, close })
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  margin-block-end: 1.25rem;
-}
-
-.dialog-brand {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.dialog-avatar {
-  inline-size: 42px;
-  block-size: 42px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid var(--border-strong);
+  margin-block-end: 1.15rem;
 }
 
 .dialog-title {
   margin: 0;
-  font-size: 1.12rem;
-  font-weight: 700;
+  font-size: 1.05rem;
+  font-weight: 600;
 }
 
 .dialog-sub {
   margin: 0.15rem 0 0;
-  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
   color: var(--text-muted);
 }
 
@@ -220,22 +198,23 @@ defineExpose({ open, close })
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 32px;
-  block-size: 32px;
-  border-radius: 8px;
+  inline-size: 30px;
+  block-size: 30px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
+  background: transparent;
   color: var(--text-secondary);
 }
 
 .dialog-close:hover {
   color: var(--text-primary);
   border-color: var(--border-strong);
+  background: var(--bg-subtle);
 }
 
 .dialog-body {
   display: grid;
-  gap: 0.8rem;
+  gap: 0.75rem;
 }
 
 .contact-row {
@@ -244,10 +223,10 @@ defineExpose({ open, close })
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.85rem 1rem;
+  padding: 0.8rem 0.9rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
-  background: var(--bg-code);
+  background: var(--bg-subtle);
 }
 
 .contact-label {
@@ -258,7 +237,8 @@ defineExpose({ open, close })
 
 .contact-value {
   font-family: var(--font-mono);
-  font-size: 0.94rem;
+  font-size: 0.92rem;
+  font-weight: 600;
 }
 
 .contact-actions {
@@ -269,13 +249,17 @@ defineExpose({ open, close })
 .mini-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.35rem 0.68rem;
-  border-radius: 6px;
+  gap: 0.3rem;
+  padding: 0.32rem 0.65rem;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background: var(--bg-elevated);
   font-size: 0.78rem;
   font-weight: 500;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .mini-btn:hover {
@@ -291,31 +275,27 @@ defineExpose({ open, close })
 
 .mini-btn-accent:hover {
   color: var(--accent-contrast);
-  filter: brightness(1.06);
+  opacity: 0.9;
 }
 
 .social-links {
   display: grid;
-  gap: 0.5rem;
-  margin-block-start: 0.35rem;
+  margin-block-start: 0.25rem;
+  border-block-start: 1px solid var(--border-subtle);
 }
 
 .social-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.68rem 0.95rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  font-size: 0.86rem;
-  font-weight: 500;
+  padding-block: 0.65rem;
+  border-block-end: 1px solid var(--border-subtle);
+  font-size: 0.85rem;
   color: var(--text-secondary);
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  transition: color 0.15s ease;
 }
 
 .social-link:hover {
-  border-color: var(--accent);
   color: var(--accent);
-  background: var(--accent-soft);
 }
 </style>

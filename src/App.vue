@@ -4,7 +4,7 @@ import SiteHeader from '@/components/SiteHeader.vue'
 import HeroSection from '@/components/HeroSection.vue'
 import ProjectsSection from '@/components/ProjectsSection.vue'
 import TechStackSection from '@/components/TechStackSection.vue'
-import LegacySection from '@/components/LegacySection.vue'
+import ContactSection from '@/components/ContactSection.vue'
 import SiteFooter from '@/components/SiteFooter.vue'
 import ContactDialog from '@/components/ContactDialog.vue'
 
@@ -22,7 +22,7 @@ function openContactDialog() {
       <HeroSection @open-contact="openContactDialog" />
       <ProjectsSection />
       <TechStackSection />
-      <LegacySection @open-contact="openContactDialog" />
+      <ContactSection @open-contact="openContactDialog" />
     </main>
     <SiteFooter />
     <ContactDialog ref="contactDialogRef" />

@@ -1,51 +1,43 @@
+@layer base, components;
+
 :root {
-  /* Raw light & dark color tokens */
-  --bg-canvas-light: #f5f7fb;
-  --bg-canvas-dark: #090d14;
-  --bg-surface-light: rgba(255, 255, 255, 0.88);
-  --bg-surface-dark: rgba(16, 22, 34, 0.78);
+  /* Warm paper (light) & warm charcoal ink (dark) */
+  --bg-canvas-light: #faf9f6;
+  --bg-canvas-dark: #121211;
+  --bg-subtle-light: #f2f0ea;
+  --bg-subtle-dark: #1a1917;
   --bg-elevated-light: #ffffff;
-  --bg-elevated-dark: #111827;
-  --bg-code-light: #eef2f7;
-  --bg-code-dark: #0d131f;
+  --bg-elevated-dark: #1d1c1a;
 
-  --text-primary-light: #0f172a;
-  --text-primary-dark: #f1f5f9;
-  --text-secondary-light: #475569;
-  --text-secondary-dark: #94a3b8;
-  --text-muted-light: #64748b;
-  --text-muted-dark: #64748b;
+  --text-primary-light: #181817;
+  --text-primary-dark: #eceae4;
+  --text-secondary-light: #52514c;
+  --text-secondary-dark: #a6a39b;
+  --text-muted-light: #6e6c65;
+  --text-muted-dark: #85827a;
 
-  --border-subtle-light: rgba(15, 23, 42, 0.09);
-  --border-subtle-dark: rgba(148, 163, 184, 0.14);
-  --border-strong-light: rgba(15, 23, 42, 0.18);
-  --border-strong-dark: rgba(148, 163, 184, 0.28);
+  --border-subtle-light: rgba(24, 24, 23, 0.1);
+  --border-subtle-dark: rgba(236, 234, 228, 0.11);
+  --border-strong-light: rgba(24, 24, 23, 0.22);
+  --border-strong-dark: rgba(236, 234, 228, 0.24);
 
-  --accent-light: #0284c7;
-  --accent-dark: #38bdf8;
-  --accent-soft-light: rgba(2, 132, 199, 0.1);
-  --accent-soft-dark: rgba(56, 189, 248, 0.14);
-  --accent-contrast-light: #ffffff;
-  --accent-contrast-dark: #04131f;
+  /* Single restrained cinnabar-ink accent (WCAG AA >= 4.5:1 on both canvases) */
+  --accent-light: #b23a25;
+  --accent-dark: #e07b63;
+  --accent-soft-light: rgba(178, 58, 37, 0.08);
+  --accent-soft-dark: rgba(224, 123, 99, 0.13);
+  --accent-contrast-light: #faf9f6;
+  --accent-contrast-dark: #121211;
 
-  --emerald-light: #059669;
-  --emerald-dark: #34d399;
-  --amber-light: #d97706;
-  --amber-dark: #fbbf24;
+  --scrollbar-track-light: #f2f0ea;
+  --scrollbar-track-dark: #121211;
+  --scrollbar-thumb-light: #c4c1b8;
+  --scrollbar-thumb-dark: #383632;
 
-  --shadow-card-light: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 30px -12px rgba(15, 23, 42, 0.08);
-  --shadow-card-dark: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 16px 40px -16px rgba(0, 0, 0, 0.65);
-
-  --scrollbar-track-light: #e2e8f0;
-  --scrollbar-track-dark: #0f172a;
-  --scrollbar-thumb-light: #94a3b8;
-  --scrollbar-thumb-dark: #334155;
-
-  /* Default (light) resolved properties with prefers-color-scheme fallback */
+  /* Default (light) resolved semantic tokens */
   --bg-canvas: var(--bg-canvas-light);
-  --bg-surface: var(--bg-surface-light);
+  --bg-subtle: var(--bg-subtle-light);
   --bg-elevated: var(--bg-elevated-light);
-  --bg-code: var(--bg-code-light);
   --text-primary: var(--text-primary-light);
   --text-secondary: var(--text-secondary-light);
   --text-muted: var(--text-muted-light);
@@ -54,19 +46,19 @@
   --accent: var(--accent-light);
   --accent-soft: var(--accent-soft-light);
   --accent-contrast: var(--accent-contrast-light);
-  --emerald: var(--emerald-light);
-  --amber: var(--amber-light);
-  --shadow-card: var(--shadow-card-light);
   --scrollbar-track: var(--scrollbar-track-light);
   --scrollbar-thumb: var(--scrollbar-thumb-light);
 
-  /* Fonts & spacing */
-  --font-sans: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
-  --font-mono: 'Maple Mono', 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --container-max: 1140px;
+  /* Typography & layout */
+  --font-sans:
+    'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui,
+    -apple-system, sans-serif;
+  --font-mono:
+    'Maple Mono', 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --container-max: 780px;
 
   color-scheme: light dark;
   accent-color: var(--accent);
@@ -83,9 +75,8 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg-canvas: var(--bg-canvas-dark);
-    --bg-surface: var(--bg-surface-dark);
+    --bg-subtle: var(--bg-subtle-dark);
     --bg-elevated: var(--bg-elevated-dark);
-    --bg-code: var(--bg-code-dark);
     --text-primary: var(--text-primary-dark);
     --text-secondary: var(--text-secondary-dark);
     --text-muted: var(--text-muted-dark);
@@ -94,9 +85,6 @@
     --accent: var(--accent-dark);
     --accent-soft: var(--accent-soft-dark);
     --accent-contrast: var(--accent-contrast-dark);
-    --emerald: var(--emerald-dark);
-    --amber: var(--amber-dark);
-    --shadow-card: var(--shadow-card-dark);
     --scrollbar-track: var(--scrollbar-track-dark);
     --scrollbar-thumb: var(--scrollbar-thumb-dark);
   }
@@ -105,9 +93,8 @@
 @supports (color: light-dark(white, black)) {
   :root {
     --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
-    --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --bg-subtle: light-dark(var(--bg-subtle-light), var(--bg-subtle-dark));
     --bg-elevated: light-dark(var(--bg-elevated-light), var(--bg-elevated-dark));
-    --bg-code: light-dark(var(--bg-code-light), var(--bg-code-dark));
     --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
     --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
     --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
@@ -116,87 +103,115 @@
     --accent: light-dark(var(--accent-light), var(--accent-dark));
     --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
     --accent-contrast: light-dark(var(--accent-contrast-light), var(--accent-contrast-dark));
-    --emerald: light-dark(var(--emerald-light), var(--emerald-dark));
-    --amber: light-dark(var(--amber-light), var(--amber-dark));
-    --shadow-card: light-dark(var(--shadow-card-light), var(--shadow-card-dark));
     --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
     --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
   }
 }
 
 /* Reflect meta[name="color-scheme"] override back onto :root */
-:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
   color-scheme: dark;
 }
 
-:root:has(> head > meta[name="color-scheme"][content="light"]) {
+:root:has(> head > meta[name='color-scheme'][content='light']) {
   color-scheme: light;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+@media (forced-colors: active) {
+  :root {
+    --bg-canvas: Canvas;
+    --bg-subtle: Canvas;
+    --bg-elevated: Canvas;
+    --text-primary: CanvasText;
+    --text-secondary: CanvasText;
+    --text-muted: GrayText;
+    --border-subtle: CanvasText;
+    --border-strong: CanvasText;
+    --accent: LinkText;
+    --accent-contrast: Canvas;
+  }
 }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-  min-block-size: 100dvb;
-  background-color: var(--bg-canvas);
-  color: var(--text-primary);
-  font-family: var(--font-sans);
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+@layer base {
+  html {
+    box-sizing: border-box;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: inherit;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-block-size: 100dvb;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-inline-size: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
 }
 
-img,
-svg {
-  display: block;
-  max-inline-size: 100%;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-/* Container utility */
 .container {
-  inline-size: min(100% - 2rem, var(--container-max));
+  inline-size: min(100% - 2.25rem, var(--container-max));
   margin-inline: auto;
 }
 
 @media (min-width: 640px) {
   .container {
-    inline-size: min(100% - 3rem, var(--container-max));
+    inline-size: min(100% - 3.5rem, var(--container-max));
   }
 }
 
-/* Native modal dialog best practices */
+/* Native modal dialog */
 dialog:modal {
   overscroll-behavior: contain;
   margin: auto;
   padding: 0;
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   background: var(--bg-elevated);
   color: var(--text-primary);
-  box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.55);
-  inline-size: min(92vw, 480px);
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.35);
+  inline-size: min(92vw, 440px);
   max-block-size: 88dvb;
   overflow-y: auto;
 }
@@ -204,42 +219,19 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background: rgba(6, 10, 18, 0.65);
-  backdrop-filter: blur(6px);
+  background: rgba(18, 18, 17, 0.55);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   dialog[open] {
-    animation: dialog-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: dialog-in 0.16s ease-out;
   }
 }
 
 @keyframes dialog-in {
   from {
     opacity: 0;
-    transform: translateY(8px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* Reduced-motion-safe section entrance */
-.reveal {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .reveal {
-    animation: fade-slide-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-}
-
-@keyframes fade-slide-up {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -247,7 +239,6 @@ dialog::backdrop {
   }
 }
 
-/* Scrollbar fallback for older WebKit */
 @supports not (scrollbar-color: auto) {
   ::-webkit-scrollbar {
     width: 10px;

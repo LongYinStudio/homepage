@@ -1,19 +1,21 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { ArrowUpRight, FolderGit2, Globe } from 'lucide-vue-next'
+import { ArrowUpRight } from 'lucide-vue-next'
 import { PROJECTS, STUDIO_PROFILE, type ProjectItem } from '@/data/studio'
 
 type FilterKey = 'all' | ProjectItem['category']
 
 const filters: { key: FilterKey; label: string }[] = [
-  { key: 'all', label: '全部项目' },
-  { key: 'desktop', label: '桌面与工具' },
+  { key: 'all', label: '全部' },
+  { key: 'desktop', label: '桌面工具' },
   { key: 'neovim', label: 'Neovim / 终端' },
-  { key: 'web', label: 'Web 与全栈' }
+  { key: 'web', label: 'Web' }
 ]
 
 const activeFilter = ref<FilterKey>('all')
 
+const featuredProjects = computed(() => PROJECTS.filter((p) => p.featured))
+const otherProjects = computed(() => PROJECTS.filter((p) => !p.featured))
 const filteredProjects = computed(() =>
   activeFilter.value === 'all'
     ? PROJECTS
@@ -24,33 +26,25 @@ const filteredProjects = computed(() =>
 <template>
   <section id="projects" class="section">
     <div class="container">
-      <div class="section-header">
-        <div>
-          <span class="section-eyebrow">OPEN SOURCE</span>
-          <h2 class="section-title">开源作品与实验室</h2>
-          <p class="section-desc">
-            精选自 GitHub 仓库的实用工具、跨平台桌面应用与 Neovim 生态插件。
-          </p>
-        </div>
-
+      <div class="section-head">
+        <h2 class="section-title">开源项目</h2>
         <a
           :href="`${STUDIO_PROFILE.githubUrl}?tab=repositories`"
           target="_blank"
           rel="noopener noreferrer"
           class="more-link"
         >
-          <FolderGit2 :size="16" aria-hidden="true" />
-          <span>查看全部 30+ 仓库</span>
-          <ArrowUpRight :size="15" aria-hidden="true" />
+          <span>GitHub 全部仓库</span>
+          <ArrowUpRight :size="14" aria-hidden="true" />
         </a>
       </div>
 
-      <div class="filter-bar" role="group" aria-label="项目分类筛选">
+      <div class="filter-tabs" role="group" aria-label="项目分类">
         <button
           v-for="item in filters"
           :key="item.key"
           type="button"
-          class="filter-btn"
+          class="filter-tab"
           :class="{ active: activeFilter === item.key }"
           :aria-pressed="activeFilter === item.key"
           @click="activeFilter = item.key"
@@ -59,302 +53,364 @@ const filteredProjects = computed(() =>
         </button>
       </div>
 
-      <div class="project-grid">
-        <article
-          v-for="project in filteredProjects"
-          :key="project.id"
-          class="project-card"
-          :class="{ featured: project.featured }"
-        >
-          <div class="card-top">
-            <div class="card-meta">
-              <span class="lang-badge">
-                <span
-                  class="lang-dot"
-                  :style="{ backgroundColor: project.langColor }"
-                  aria-hidden="true"
-                />
-                {{ project.language }}
-              </span>
-              <span v-if="project.featured" class="featured-pill">精选</span>
+      <template v-if="activeFilter === 'all'">
+        <div class="featured-grid">
+          <article v-for="project in featuredProjects" :key="project.id" class="featured-item">
+            <div class="featured-top">
+              <h3 class="project-name">
+                <a
+                  :href="project.repoUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link"
+                >
+                  <span>{{ project.name }}</span>
+                  <ArrowUpRight :size="14" class="arrow" aria-hidden="true" />
+                </a>
+              </h3>
+              <span class="project-lang">{{ project.language }}</span>
             </div>
+            <p class="project-summary">{{ project.summary }}</p>
+            <p class="project-stack">{{ project.stack }}</p>
+          </article>
+        </div>
 
-            <div class="card-links">
+        <h3 class="sub-heading">更多仓库</h3>
+        <ul class="project-list">
+          <li v-for="project in otherProjects" :key="project.id" class="project-row">
+            <div class="row-main">
+              <div class="row-title-line">
+                <a
+                  :href="project.repoUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="row-name"
+                >
+                  {{ project.name }}
+                </a>
+                <a
+                  v-if="project.homepageUrl"
+                  :href="project.homepageUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="row-site"
+                >
+                  访问站点 ↗
+                </a>
+              </div>
+              <p class="row-summary">{{ project.summary }}</p>
+            </div>
+            <div class="row-meta">
+              <span class="row-stack">{{ project.stack }}</span>
+              <a
+                :href="project.repoUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="row-arrow"
+                :aria-label="`查看 ${project.name} 仓库`"
+              >
+                <ArrowUpRight :size="15" aria-hidden="true" />
+              </a>
+            </div>
+          </li>
+        </ul>
+      </template>
+
+      <ul v-else class="project-list">
+        <li v-for="project in filteredProjects" :key="project.id" class="project-row">
+          <div class="row-main">
+            <div class="row-title-line">
+              <a
+                :href="project.repoUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="row-name"
+              >
+                {{ project.name }}
+              </a>
               <a
                 v-if="project.homepageUrl"
                 :href="project.homepageUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="icon-link"
-                :aria-label="`${project.name} 在线地址`"
-                title="在线访问"
+                class="row-site"
               >
-                <Globe :size="15" aria-hidden="true" />
-              </a>
-              <a
-                :href="project.repoUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="icon-link"
-                :aria-label="`${project.name} GitHub 仓库`"
-                title="GitHub 仓库"
-              >
-                <ArrowUpRight :size="16" aria-hidden="true" />
+                访问站点 ↗
               </a>
             </div>
+            <p class="row-summary">{{ project.summary }}</p>
           </div>
-
-          <div class="card-body">
-            <h3 class="card-title">
-              <a
-                :href="project.repoUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="card-title-link"
-              >
-                {{ project.name }}
-              </a>
-            </h3>
-            <p class="card-tagline">{{ project.tagline }}</p>
-            <p class="card-desc">{{ project.description }}</p>
+          <div class="row-meta">
+            <span class="row-stack">{{ project.stack }}</span>
+            <a
+              :href="project.repoUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="row-arrow"
+              :aria-label="`查看 ${project.name} 仓库`"
+            >
+              <ArrowUpRight :size="15" aria-hidden="true" />
+            </a>
           </div>
-
-          <ul class="tag-list" aria-label="技术标签">
-            <li v-for="tag in project.tags" :key="tag" class="tag-item">
-              {{ tag }}
-            </li>
-          </ul>
-        </article>
-      </div>
+        </li>
+      </ul>
     </div>
   </section>
 </template>
 
 <style scoped>
 .section {
-  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  padding-block: 0;
 }
 
-.section-header {
+.section > .container {
+  padding-block: clamp(2rem, 4vw, 3rem);
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.section-head {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
-  align-items: flex-end;
-  gap: 1rem;
-  margin-block-end: 1.5rem;
-}
-
-.section-eyebrow {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: var(--accent);
-  margin-block-end: 0.35rem;
+  gap: 0.5rem 1rem;
+  margin-block-end: 1rem;
 }
 
 .section-title {
   margin: 0;
-  font-size: clamp(1.5rem, 3vw, 2.05rem);
-  font-weight: 750;
-  letter-spacing: -0.02em;
-}
-
-.section-desc {
-  margin: 0.35rem 0 0;
-  color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .more-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.5rem 0.9rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-  color: var(--text-secondary);
+  gap: 0.2rem;
   font-size: 0.85rem;
-  font-weight: 500;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  color: var(--text-muted);
+  transition: color 0.15s ease;
 }
 
 .more-link:hover {
   color: var(--accent);
-  border-color: var(--accent);
 }
 
-.filter-bar {
+.filter-tabs {
   display: flex;
   flex-wrap: wrap;
-  flex-wrap: balance;
-  gap: 0.5rem;
-  margin-block-end: 1.75rem;
+  gap: 0.25rem 1.25rem;
+  border-block-end: 1px solid var(--border-subtle);
+  margin-block-end: 1.5rem;
 }
 
-.filter-btn {
-  padding: 0.44rem 0.95rem;
-  border-radius: 999px;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-  color: var(--text-secondary);
-  font-size: 0.84rem;
-  font-weight: 500;
+.filter-tab {
+  position: relative;
+  padding: 0.45rem 0;
+  border: 0;
+  border-block-end: 2px solid transparent;
+  margin-block-end: -1px;
+  background: transparent;
+  font-size: 0.88rem;
+  color: var(--text-muted);
   transition:
     color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.filter-tab:hover {
+  color: var(--text-primary);
+}
+
+.filter-tab.active {
+  color: var(--text-primary);
+  font-weight: 600;
+  border-block-end-color: var(--accent);
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  margin-block-end: 2rem;
+}
+
+@media (min-width: 640px) {
+  .featured-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.featured-item {
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1.15rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-canvas);
+  transition:
     border-color 0.15s ease,
     background-color 0.15s ease;
 }
 
-.filter-btn:hover {
-  color: var(--text-primary);
+.featured-item:hover {
   border-color: var(--border-strong);
+  background: var(--bg-subtle);
 }
 
-.filter-btn.active {
-  background: var(--accent);
-  color: var(--accent-contrast);
-  border-color: var(--accent);
-}
-
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-  gap: 1.15rem;
-}
-
-.project-card {
-  grid-row: span 3;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  grid-template-rows: subgrid;
-  gap: 0.85rem;
-  padding: 1.25rem 1.3rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-  box-shadow: var(--shadow-card);
-  transition:
-    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.2s ease;
-}
-
-.project-card:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in oklab, var(--accent) 50%, var(--border-strong));
-}
-
-.project-card.featured {
-  border-color: color-mix(in oklab, var(--accent) 26%, var(--border-subtle));
-}
-
-.card-top {
+.featured-top {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.75rem;
+  margin-block-end: 0.45rem;
 }
 
-.card-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.lang-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
+.project-name {
+  margin: 0;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: var(--text-secondary);
-}
-
-.lang-dot {
-  inline-size: 9px;
-  block-size: 9px;
-  border-radius: 50%;
-}
-
-.featured-pill {
-  padding: 0.12rem 0.5rem;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 0.7rem;
+  font-size: 0.95rem;
   font-weight: 600;
-}
-
-.card-links {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.icon-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  inline-size: 28px;
-  block-size: 28px;
-  border-radius: 6px;
-  color: var(--text-muted);
-  transition: color 0.15s ease, background-color 0.15s ease;
-}
-
-.icon-link:hover {
-  color: var(--accent);
-  background: var(--accent-soft);
-}
-
-.card-body {
   min-inline-size: 0;
-}
-
-.card-title {
-  margin: 0 0 0.25rem;
-  font-family: var(--font-mono);
-  font-size: 1.02rem;
-  font-weight: 700;
   overflow-wrap: anywhere;
 }
 
-.card-title-link:hover {
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: color 0.15s ease;
+}
+
+.project-link:hover {
   color: var(--accent);
 }
 
-.card-tagline {
+.project-link .arrow {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.project-link:hover .arrow {
+  color: var(--accent);
+}
+
+.project-lang {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.project-summary {
+  margin: 0 0 0.75rem;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.project-stack {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.sub-heading {
   margin: 0 0 0.5rem;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--text-primary);
+  color: var(--text-muted);
 }
 
-.card-desc {
-  margin: 0;
-  font-size: 0.86rem;
-  color: var(--text-secondary);
-  line-height: 1.55;
-}
-
-.tag-list {
+.project-list {
   margin: 0;
   padding: 0;
   list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
+  border-block-start: 1px solid var(--border-subtle);
 }
 
-.tag-item {
-  padding: 0.16rem 0.55rem;
-  border-radius: 6px;
-  background: var(--bg-code);
-  border: 1px solid var(--border-subtle);
+.project-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-block: 0.9rem;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 640px) {
+  .project-row {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+}
+
+.row-main {
+  min-inline-size: 0;
+}
+
+.row-title-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.row-name {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+  transition: color 0.15s ease;
+}
+
+.row-name:hover {
+  color: var(--accent);
+}
+
+.row-site {
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+
+.row-site:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.row-summary {
+  margin: 0.2rem 0 0;
+  font-size: 0.87rem;
+  line-height: 1.6;
   color: var(--text-secondary);
+}
+
+.row-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.row-stack {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.row-arrow {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-muted);
+  transition: color 0.15s ease;
+}
+
+.row-arrow:hover {
+  color: var(--accent);
 }
 </style>

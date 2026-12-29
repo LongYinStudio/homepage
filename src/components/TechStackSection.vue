@@ -1,148 +1,84 @@
 <script setup lang="ts">
-import { Code2, Cpu, Database, Layers } from 'lucide-vue-next'
-import { STACK_GROUPS } from '@/data/studio'
-
-const iconMap = {
-  languages: Code2,
-  frontend: Layers,
-  backend: Database,
-  devops: Cpu
-} as const
+import { STACK_ROWS } from '@/data/studio'
 </script>
 
 <template>
   <section id="stack" class="section">
     <div class="container">
-      <div class="section-header">
-        <span class="section-eyebrow">TECH STACK</span>
-        <h2 class="section-title">技术栈与常用工具</h2>
-        <p class="section-desc">
-          从前端交互、跨平台桌面端到后端服务与 Linux 桌面工作流的全栈实践。
-        </p>
-      </div>
+      <h2 class="section-title">环境与技术栈</h2>
 
-      <div class="bento-grid">
-        <article v-for="group in STACK_GROUPS" :key="group.id" class="bento-card">
-          <header class="bento-head">
-            <span class="bento-icon" aria-hidden="true">
-              <component :is="iconMap[group.id as keyof typeof iconMap] ?? Code2" :size="18" />
-            </span>
-            <div>
-              <h3 class="bento-title">{{ group.title }}</h3>
-              <span class="bento-sub">{{ group.subtitle }}</span>
-            </div>
-          </header>
-
-          <ul class="stack-pills">
-            <li v-for="item in group.items" :key="item" class="stack-pill">
-              {{ item }}
-            </li>
-          </ul>
-        </article>
-      </div>
+      <dl class="stack-list">
+        <div v-for="row in STACK_ROWS" :key="row.id" class="stack-row">
+          <dt class="stack-label">{{ row.label }}</dt>
+          <dd class="stack-items">
+            <template v-for="(item, idx) in row.items" :key="item">
+              <span class="stack-item">{{ item }}</span>
+              <span v-if="idx < row.items.length - 1" class="stack-sep" aria-hidden="true">/</span>
+            </template>
+          </dd>
+        </div>
+      </dl>
     </div>
   </section>
 </template>
 
 <style scoped>
 .section {
-  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  padding-block: 0;
 }
 
-.section-header {
-  margin-block-end: 1.75rem;
-}
-
-.section-eyebrow {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: var(--accent);
-  margin-block-end: 0.35rem;
+.section > .container {
+  padding-block: clamp(2rem, 4vw, 3rem);
+  border-block-start: 1px solid var(--border-subtle);
 }
 
 .section-title {
+  margin: 0 0 1.25rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.stack-list {
   margin: 0;
-  font-size: clamp(1.5rem, 3vw, 2.05rem);
-  font-weight: 750;
-  letter-spacing: -0.02em;
+  border-block-start: 1px solid var(--border-subtle);
 }
 
-.section-desc {
-  margin: 0.35rem 0 0;
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-}
-
-.bento-grid {
+.stack-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 1.15rem;
+  grid-template-columns: 1fr;
+  gap: 0.25rem 1.5rem;
+  padding-block: 0.85rem;
+  border-block-end: 1px solid var(--border-subtle);
 }
 
-.bento-card {
-  padding: 1.3rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-  box-shadow: var(--shadow-card);
-  transition: border-color 0.2s ease;
+@media (min-width: 600px) {
+  .stack-row {
+    grid-template-columns: 120px 1fr;
+    align-items: baseline;
+  }
 }
 
-.bento-card:hover {
-  border-color: var(--border-strong);
-}
-
-.bento-head {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-block-end: 1rem;
-}
-
-.bento-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  inline-size: 38px;
-  block-size: 38px;
-  border-radius: 10px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  flex-shrink: 0;
-}
-
-.bento-title {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.bento-sub {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
+.stack-label {
+  font-size: 0.86rem;
+  font-weight: 600;
   color: var(--text-muted);
 }
 
-.stack-pills {
+.stack-items {
   margin: 0;
-  padding: 0;
-  list-style: none;
   display: flex;
   flex-wrap: wrap;
-  flex-wrap: balance;
-  gap: 0.45rem;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-primary);
 }
 
-.stack-pill {
-  padding: 0.28rem 0.65rem;
-  border-radius: 8px;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-code);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--text-primary);
+.stack-sep {
+  color: var(--text-muted);
+  opacity: 0.45;
+  user-select: none;
 }
 </style>

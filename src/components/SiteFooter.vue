@@ -5,9 +5,7 @@ import { STUDIO_PROFILE } from '@/data/studio'
 <template>
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-brand">
-        <span>{{ STUDIO_PROFILE.copyright }}</span>
-      </div>
+      <span class="footer-copy">{{ STUDIO_PROFILE.copyright }}</span>
 
       <div class="footer-filing">
         <a
@@ -16,7 +14,7 @@ import { STUDIO_PROFILE } from '@/data/studio'
           rel="noopener noreferrer"
           class="filing-link"
         >
-          ICP证：{{ STUDIO_PROFILE.icpNumber }}
+          {{ STUDIO_PROFILE.icpNumber }}
         </a>
 
         <a
@@ -29,8 +27,8 @@ import { STUDIO_PROFILE } from '@/data/studio'
             :src="STUDIO_PROFILE.beianIcon"
             alt="公安备案图标"
             class="beian-icon"
-            width="16"
-            height="16"
+            width="15"
+            height="15"
           />
           <span>{{ STUDIO_PROFILE.policeNumber }}</span>
         </a>
@@ -41,42 +39,40 @@ import { STUDIO_PROFILE } from '@/data/studio'
 
 <style scoped>
 .site-footer {
-  margin-block-start: 2rem;
-  border-block-start: 1px solid var(--border-subtle);
-  padding-block: 2rem 2.5rem;
+  margin-block-start: 1.5rem;
+  padding-block: 1.75rem 2.5rem;
   color: var(--text-muted);
-  font-size: 0.84rem;
+  font-size: 0.8rem;
 }
 
 .footer-inner {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-  text-align: center;
+  gap: 0.5rem 1.25rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--border-subtle);
 }
 
-.footer-brand {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0.5rem;
+@media (min-width: 640px) {
+  .footer-inner {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
 }
 
 .footer-filing {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   align-items: center;
-  gap: 0.65rem 1.25rem;
+  gap: 0.45rem 1rem;
 }
 
 .filing-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  color: var(--text-muted);
+  gap: 0.3rem;
   transition: color 0.15s ease;
 }
 
@@ -85,8 +81,8 @@ import { STUDIO_PROFILE } from '@/data/studio'
 }
 
 .beian-icon {
-  inline-size: 16px;
-  block-size: 16px;
+  inline-size: 15px;
+  block-size: 15px;
   object-fit: contain;
 }
 </style>
